@@ -47,7 +47,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *
  * Operator (gamepad2):
  *   A / X            feed servo forward / back (centered when neither is held)
- *   Right trigger    raise launch speed from 1100 up to 1300 ticks/sec (default 1180)
+ *   Right trigger    set launch speed from 1100 up to 1300 ticks/sec
+ *                    (default LauncherTuning.DEFAULT_VELOCITY, 1180)
  *   B                toggle intake forward / off
  *   Left bumper      reverse intake while held (works even when the intake is toggled off)
  *
@@ -66,6 +67,9 @@ public class BOM_Aviva extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        // Also sends telemetry to FTC Dashboard when Dashboard.ENABLED is true.
+        telemetry = Dashboard.wrap(telemetry);
+
         driveTrain = new DriveTrain(this);
 
         FlowerPicker = hardwareMap.get(Servo.class, "FlowerPicker");
@@ -112,7 +116,7 @@ public class BOM_Aviva extends LinearOpMode {
                 Feed.setPosition(0.5);
             }
 
-            double launch = 1180; // ticks per second
+            double launch = LauncherTuning.DEFAULT_VELOCITY; // ticks per second
             if (gamepad2.right_trigger > 0.1) {
                 launch = (gamepad2.right_trigger * 200) + 1100; // ticks per second
             }
@@ -131,7 +135,11 @@ public class BOM_Aviva extends LinearOpMode {
             telemetry.addData("Intake", gamepad2.left_bumper ? "REVERSE" : (intakeOn ? "FORWARD" : "OFF  (gamepad2 B)"));
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", driveTrain.getLeftPower(), driveTrain.getRightPower());
             telemetry.addData("Mech", "launch (%.2f), intake  (%.2f)", launch, intake);
-            telemetry.addData("Vel", "launch (%.2f) ticks per second", driveTrain.GetLaunchSpeed());
+            double launchVelocity = driveTrain.GetLaunchSpeed();
+            telemetry.addData("Vel", "launch (%.2f) ticks per second", launchVelocity);
+            // Plain numbers, so FTC Dashboard can graph target against actual while tuning.
+            telemetry.addData("launchTarget", launch);
+            telemetry.addData("launchVelocity", launchVelocity);
             telemetry.addData("Amps", "launch (%.2f), intake (%.2f)", driveTrain.GetLaunchCurrent(), driveTrain.GetIntakeCurrent());
             telemetry.update();
         }

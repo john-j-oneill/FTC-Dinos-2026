@@ -75,13 +75,8 @@ public class DriveTrain {
         intake.setZeroPowerBehavior(RobotConstants.ZERO_POWER_BEHAVIOR);
         launch.setZeroPowerBehavior(RobotConstants.ZERO_POWER_BEHAVIOR);
 
-        // Launch PID Coefficients
-        launch.setVelocityPIDFCoefficients(
-                20,//P
-                0.1, //I
-                0, //D
-                14 //F
-        );
+        // Launch PIDF gains live in LauncherTuning and are applied in SetMechTechSpeed().
+        applyLaunchPIDF();
     }
 
     /**
@@ -211,11 +206,32 @@ public class DriveTrain {
 
 
     public void SetMechTechSpeed (double LaunchPower,double IntakePower){
+        applyLaunchPIDF();
         //launch.setPower(LaunchPower);
         launch.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         launch.setVelocity(LaunchPower);
 
         intake.setPower(IntakePower);
+    }
+
+    // Gains last sent to the motor, so they are only re-sent when LauncherTuning changes.
+    private double appliedP = Double.NaN, appliedI, appliedD, appliedF;
+
+    /**
+     * Sends LauncherTuning's PIDF gains to the launch motor if they changed since last time.
+     * Called every loop through SetMechTechSpeed(), so Dashboard edits apply immediately, while
+     * skipping the hardware write when nothing changed.
+     */
+    private void applyLaunchPIDF() {
+        double p = LauncherTuning.P, i = LauncherTuning.I, d = LauncherTuning.D, f = LauncherTuning.F;
+        if (p == appliedP && i == appliedI && d == appliedD && f == appliedF) {
+            return;
+        }
+        launch.setVelocityPIDFCoefficients(p, i, d, f);
+        appliedP = p;
+        appliedI = i;
+        appliedD = d;
+        appliedF = f;
     }
 
     public double GetLaunchSpeed(){
