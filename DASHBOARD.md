@@ -28,8 +28,8 @@ What "disabled" means in Dashboard 0.6.0 (from the library source):
 
 ## Using it at practice
 
-1. Join a laptop to the robot's Wi-Fi.
-2. Open **http://192.168.43.1:8080/dash**.
+1. Join the Dashboard tablet to the robot's Wi-Fi. (The 8" tablet is for the Dashboard; the laptop stays free for code changes.)
+2. Open **http://192.168.43.1:8080/dash**. On the tablet, hold it in landscape and pick the **Original** layout from the drop-down at the top: graph on the left, Configuration and telemetry on the right, which is everything you need for tuning on one screen. The tablet's browser remembers the choice.
 3. Start `BOM_Aviva` on the Driver Station.
 4. **Configuration** panel → **Launcher**: edit `P`, `I`, `D`, `F` and `DEFAULT_VELOCITY`. Changes apply on the next loop.
 5. **Graph** panel: plot `launchTarget` and `launchVelocity` to watch the response.

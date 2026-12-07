@@ -11,7 +11,8 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
  * Dashboard.streamCamera() instead of FtcDashboard directly, so the Dashboard can be taken out
  * of the build later by changing just this class (plus the @Config on tuning classes).
  *
- * While practicing, open http://192.168.43.1:8080/dash on a laptop joined to the robot's Wi-Fi.
+ * While practicing, open http://192.168.43.1:8080/dash on the Dashboard tablet (or any
+ * browser) joined to the robot's Wi-Fi.
  *
  * InitInfo warns on the Driver Station during INIT if the Dashboard is enabled.
  *
