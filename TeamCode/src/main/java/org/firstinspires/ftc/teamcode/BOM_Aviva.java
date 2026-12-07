@@ -55,6 +55,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *                    (set speed = LauncherTuning.DEFAULT_VELOCITY, 1180, plus the D-pad adjustment)
  *   B                toggle intake forward / off
  *   Left bumper      reverse intake while held (works even when the intake is toggled off)
+ *   Y                stop the launcher while held; it spins back up on release
+ *                    (for the spin-up test when tuning, or clearing a jam)
  *
  * The launcher flywheel runs the whole match; holding speed costs very little battery.
  * The intake starts forward.
@@ -127,6 +129,10 @@ public class BOM_Aviva extends LinearOpMode {
                 double range = LauncherTuning.TRIGGER_BELOW + LauncherTuning.TRIGGER_ABOVE;
                 launch = setSpeed - LauncherTuning.TRIGGER_BELOW + gamepad2.right_trigger * range;
             }
+            boolean launcherHeld = gamepad2.y;
+            if (launcherHeld) {
+                launch = 0; // stopped while Y is held; spins back up on release
+            }
             double intake;
             if (gamepad2.left_bumper) {
                 intake = -RobotConstants.INTAKE_POWER; // reverse, e.g. to clear a jam
@@ -139,6 +145,9 @@ public class BOM_Aviva extends LinearOpMode {
             driveTrain.SetMechTechSpeed(launch, intake);
 
             telemetry.addData("Status", "Run Time: %s", runtime);
+            if (launcherHeld) {
+                telemetry.addLine("Launcher: STOPPED (release gamepad2 Y to spin up)");
+            }
             telemetry.addData("Intake", gamepad2.left_bumper ? "REVERSE" : (intakeOn ? "FORWARD" : "OFF  (gamepad2 B)"));
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", driveTrain.getLeftPower(), driveTrain.getRightPower());
             telemetry.addData("Mech", "launch (%.2f), intake  (%.2f)", launch, intake);

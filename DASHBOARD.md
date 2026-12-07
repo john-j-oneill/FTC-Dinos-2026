@@ -33,6 +33,7 @@ What "disabled" means in Dashboard 0.6.0 (from the library source):
 3. Start `BOM_Aviva` on the Driver Station.
 4. **Configuration** panel → **Launcher**: edit `P`, `I`, `D`, `F` and `DEFAULT_VELOCITY`. Changes apply on the next loop.
 5. **Graph** panel: plot `launchTarget` and `launchVelocity` to watch the response.
+6. **Spin-up test:** hold **Y** on the operator controller until the flywheel stops, then let go. The graph shows the spin-up from zero to the target.
 
 Edits in the Dashboard are lost when the Robot Controller app restarts. When you find values you like, copy them into `LauncherTuning.java`.
 
