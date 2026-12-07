@@ -26,6 +26,15 @@ public final class LauncherTuning {
     public static double D = 0;
     public static double F = 14;
 
-    /** Launch speed in ticks per second when the operator isn't using the right trigger. */
+    /**
+     * Launch speed in ticks per second when the operator isn't using the right trigger, before
+     * the operator's INIT adjustment (see BOM_Aviva).
+     */
     public static double DEFAULT_VELOCITY = 1180;
+
+    /** How much one D-pad press during TeleOp INIT changes the launch speed, in ticks/sec. */
+    public static double INIT_ADJUST_STEP = 20;
+
+    /** Largest INIT adjustment allowed either way, in ticks/sec. */
+    public static double INIT_ADJUST_MAX = 200;
 }

@@ -45,7 +45,20 @@ public final class InitInfo {
      * @param gamepadsNeeded 0 for autonomous, 1 for driver only, 2 for driver and operator
      */
     public static void waitForStart(LinearOpMode opMode, int gamepadsNeeded) {
+        waitForStart(opMode, gamepadsNeeded, null);
+    }
+
+    /**
+     * Same as {@link #waitForStart(LinearOpMode, int)}, plus an OpMode-specific step run on every
+     * refresh before the checks, e.g. to let the operator adjust a setting during INIT. It can read
+     * the gamepads and add its own telemetry lines, which appear at the top of the screen.
+     */
+    public static void waitForStart(LinearOpMode opMode, int gamepadsNeeded, Runnable initStep) {
         while (opMode.opModeInInit()) {
+            if (initStep != null) {
+                initStep.run();
+                opMode.telemetry.addLine("");
+            }
             addChecks(opMode, gamepadsNeeded);
             opMode.telemetry.update();
             opMode.sleep(REFRESH_MS);
