@@ -8,7 +8,7 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
 
 /*
  * The only place in TeamCode that talks to FTC Dashboard. OpModes call Dashboard.wrap() and
- * Dashboard.streamCamera() instead of FtcDashboard directly, so one switch turns it all off.
+ * Dashboard.streamCamera() instead of FtcDashboard directly, so ENABLED covers all our calls.
  *
  * While practicing, open http://192.168.43.1:8080/dash on a laptop joined to the robot's Wi-Fi.
  *
