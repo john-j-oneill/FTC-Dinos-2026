@@ -83,7 +83,7 @@ public final class InitInfo {
     private static void checkGamepad(Gamepad gamepad, String role, String assignButton,
                                      List<String> problems, List<String> ok) {
         if (gamepad.getGamepadId() == Gamepad.ID_UNASSOCIATED) {
-            problems.add("!!! NO " + role + " CONTROLLER! Who are we driving with, mate?");
+            problems.add("!!! NO " + role + " CONTROLLER! Forgetting someone, mate?");
             problems.add("    Fix: hold START + " + assignButton + " on that controller.");
         } else {
             ok.add(role + ": connected");
