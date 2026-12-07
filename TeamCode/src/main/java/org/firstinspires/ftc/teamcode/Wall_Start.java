@@ -10,7 +10,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
  * All driving goes through DriveTrain, which is shared with BOM_Aviva, so this OpMode uses the same
  * motor names and the same left/right direction convention as teleop. Distances, speeds and times
  * come from RobotConstants; the launch speed is AdjustableNumbers.LAUNCH_SPEED, the same speed
- * TeleOp uses, including any operator adjustment made during this auto's INIT.
+ * TeleOp uses, including any operator adjustment made during this auto's INIT. The launcher runs
+ * from START to the end of auto, like TeleOp, so it is already at speed when the launch step comes.
  *
  * The drive legs are encoder based (DriveTrain.runTo). The spin is still time based, because
  * DriveTrain has no encoder-based turn yet.
@@ -33,15 +34,20 @@ public class Wall_Start extends LinearOpMode {
         // Each maneuver powers the wheels off when it finishes, and ends early if the driver presses
         // STOP or the match clock expires.
 
+        // Spin the launcher up now and keep it at speed for the whole auto, like TeleOp does, so
+        // it is ready by the time we launch. The intake stays off until the launch step.
+        double launchVelocity = AdjustableNumbers.LAUNCH_SPEED.value();
+        driveTrain.SetMechTechSpeed(launchVelocity, 0);
+
         // Drive away from the wall.
         telemetry.addLine("Driving away from the wall");
         telemetry.update();
         driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_AWAY_FROM_WALL_INCHES);
 
-        // Launch the pre-load at the same speed TeleOp uses.
+        // Launch the pre-load: run the intake while the launcher keeps spinning.
         telemetry.addLine("Launching");
         telemetry.update();
-        driveTrain.launchFor(AdjustableNumbers.LAUNCH_SPEED.value(), RobotConstants.INTAKE_POWER,
+        driveTrain.launchFor(launchVelocity, RobotConstants.INTAKE_POWER,
                 RobotConstants.WALL_LAUNCH_SECONDS);
 
         // Spin right to face the element.

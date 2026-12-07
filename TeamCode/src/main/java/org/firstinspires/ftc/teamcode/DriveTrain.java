@@ -158,8 +158,18 @@ public class DriveTrain {
 
         stop();
     }
-    public void launchFor(double launchPower, double intakePower, double seconds) {
-        SetMechTechSpeed(launchPower, intakePower);
+
+    /**
+     * Runs the intake for a fixed time with the launcher at the given speed, then stops the intake.
+     * The launcher is left running, so autonomous can keep the flywheel at speed the whole time,
+     * the same as TeleOp. (The SDK stops every motor when the OpMode ends.)
+     *
+     * @param launchVelocity launcher speed, ticks per second
+     * @param intakePower    intake power while launching
+     * @param seconds        how long to run the intake
+     */
+    public void launchFor(double launchVelocity, double intakePower, double seconds) {
+        SetMechTechSpeed(launchVelocity, intakePower);
         maneuverTimer.reset();
 
         while (opMode.opModeIsActive() && maneuverTimer.seconds() < seconds) {
@@ -167,7 +177,7 @@ public class DriveTrain {
             opMode.telemetry.update();
         }
 
-        SetMechTechSpeed(0,0);
+        SetMechTechSpeed(launchVelocity, 0);
     }
 
     public void runTo(double velocity_inps, double target_distance_in) {
