@@ -4,17 +4,18 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 /*
- * Autonomous OpMode: drive out of the start zone and score the drive points.
+ * Autonomous OpMode: drive away from the wall, launch the pre-load, spin to face the element, and
+ * drive forward.
  *
- * All Driving forward goes through DriveTrain, which is shared with BOM_Aviva, so this OpMode uses the same
- * motor names and the same left/right direction convention as teleop. The maneuver timings come
- * from RobotConstants along with every other tunable number on the robot.
+ * All driving goes through DriveTrain, which is shared with BOM_Aviva, so this OpMode uses the same
+ * motor names and the same left/right direction convention as teleop. Distances, speeds and times
+ * come from RobotConstants; the launch speed is AdjustableNumbers.LAUNCH_SPEED, the same speed
+ * TeleOp uses, including any operator adjustment made during this auto's INIT.
  *
- * The spin leg is present but switched off via RobotConstants.AUTO_SPIN_ENABLED - the current
- * drive-points path needs no turn. It is ready for the launch path, which does.
+ * The drive legs are encoder based (DriveTrain.runTo). The spin is still time based, because
+ * DriveTrain has no encoder-based turn yet.
  *
- * Timings are time based, so they drift with battery voltage and load. Re-measure them against the
- * actual field marks before trusting them in a match.
+ * NOT YET RUN ON THE ROBOT. The two drive distances are estimates; measure them on the field.
  */
 @Autonomous(name = "Wall_Start", group = "Aviva")
 public class Wall_Start extends LinearOpMode {
@@ -26,33 +27,32 @@ public class Wall_Start extends LinearOpMode {
         // Looks up the drive motors and applies the shared direction and braking configuration.
         driveTrain = new DriveTrain(this);
 
-        // Show pre-match checks (battery, Dashboard) until the driver presses START.
+        // Show adjustable numbers and pre-match checks (battery, Dashboard) until START.
         InitInfo.waitForStart(this, 0);
 
         // Each maneuver powers the wheels off when it finishes, and ends early if the driver presses
         // STOP or the match clock expires.
 
-        // Drive forward out of the start zone.
+        // Drive away from the wall.
+        telemetry.addLine("Driving away from the wall");
+        telemetry.update();
+        driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_AWAY_FROM_WALL_INCHES);
+
+        // Launch the pre-load at the same speed TeleOp uses.
+        telemetry.addLine("Launching");
+        telemetry.update();
+        driveTrain.launchFor(AdjustableNumbers.LAUNCH_SPEED.value(), RobotConstants.INTAKE_POWER,
+                RobotConstants.WALL_LAUNCH_SECONDS);
+
+        // Spin right to face the element.
+        telemetry.addLine("Spinning right");
+        telemetry.update();
+        driveTrain.spinFor(RobotConstants.TURN_POWER, RobotConstants.AUTO_TURN_SECONDS);
+
+        // Drive forward.
         telemetry.addLine("Driving forward");
         telemetry.update();
-        driveTrain.driveFor(RobotConstants.TURN_POWER, RobotConstants.DRIVE_AWAY_FROM_WALL_Seconds);
-
-        // launch pre-load
-        telemetry.addLine("launching, intake");
-        telemetry.update();
-        driveTrain.launchFor(1, 1, 3/*sec*/);
-
-        // Spin right to face the element. Off for the current game; see AUTO_SPIN_ENABLED.
-
-            telemetry.addLine("Spinning right");
-            telemetry.update();
-            driveTrain.spinFor(RobotConstants.TURN_POWER, RobotConstants.AUTO_TURN_SECONDS);
-
-// Drive forward out of the start zone.
-        telemetry.addLine("Driving forward");
-        telemetry.update();
-        driveTrain.driveFor(RobotConstants.TURN_POWER, RobotConstants.AUTO_DRIVE_SECONDS);
-
+        driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_FINAL_DRIVE_INCHES);
 
         // Complete - DriveTrain has already braked both wheels to a stop.
         telemetry.addLine("Complete");

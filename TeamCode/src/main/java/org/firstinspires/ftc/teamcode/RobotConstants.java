@@ -27,6 +27,8 @@ public final class RobotConstants {
     public static final String RIGHT_MOTOR_NAME = "right_drive";
     public static final String INTAKE_MOTOR_NAME = "intake";
     public static final String LAUNCH_MOTOR_NAME = "launch";
+    public static final String FLOWER_PICKER_SERVO_NAME = "FlowerPicker";
+    public static final String FEED_SERVO_NAME = "Feed";
 
     // --------------------------------------------------------------------------------------------
     // Drive base configuration
@@ -68,6 +70,43 @@ public final class RobotConstants {
     public static final DcMotor.ZeroPowerBehavior ZERO_POWER_BEHAVIOR = DcMotor.ZeroPowerBehavior.BRAKE;
 
     // --------------------------------------------------------------------------------------------
+    // Drive geometry - physical facts about the drive base, used to turn encoder counts into inches
+    // --------------------------------------------------------------------------------------------
+
+    /** Encoder counts per revolution of the bare motor shaft (before the gearbox). */
+    public static final double DRIVE_ENCODER_COUNTS_PER_REV = 28;
+
+    /** Gearbox reduction between motor and wheel (20 means 20:1). */
+    public static final double DRIVE_GEAR_RATIO = 20;
+
+    /** Drive wheel diameter, in inches. */
+    public static final double DRIVE_WHEEL_DIAMETER_IN = 3.625;
+
+    // --------------------------------------------------------------------------------------------
+    // Mechanisms - servo positions and intake power
+    // --------------------------------------------------------------------------------------------
+
+    /** Flower picker servo position when raised (driver D-pad up). */
+    public static final double FLOWER_PICKER_UP = 0.55;
+
+    /** Flower picker servo position when lowered (driver D-pad down). */
+    public static final double FLOWER_PICKER_DOWN = 0.167;
+
+    /** Flower picker servo position at INIT. Not the same as UP or DOWN. */
+    public static final double FLOWER_PICKER_START = 0.5;
+
+    // The feed servo acts like a continuous-rotation servo: 1.0 and 0.0 run it either way, 0.5 stops.
+    /** Feed servo: run forward (operator A). */
+    public static final double FEED_FORWARD = 1.0;
+    /** Feed servo: run backward (operator X). */
+    public static final double FEED_BACKWARD = 0.0;
+    /** Feed servo: stopped. Also its position at INIT. */
+    public static final double FEED_STOP = 0.5;
+
+    /** Intake motor power when running. Reverse (operator left bumper) is the negative of this. */
+    public static final double INTAKE_POWER = 1.0;
+
+    // --------------------------------------------------------------------------------------------
     // Maneuver powers - shared by autonomous legs
     // --------------------------------------------------------------------------------------------
 
@@ -78,22 +117,39 @@ public final class RobotConstants {
     public static final double TURN_POWER = 0.5;
 
     // --------------------------------------------------------------------------------------------
-    // Autonomous path - the values to re-measure against the field before trusting them
+    // Autonomous paths - the values to re-measure against the field before trusting them
     // --------------------------------------------------------------------------------------------
 
-    /** How long to drive forward out of the start zone, in seconds. */
-    public static final double AUTO_DRIVE_SECONDS = 0.75;
-
-    /** How long to spin right, in seconds. Only used when AUTO_SPIN_ENABLED is true. */
-    public static final double AUTO_TURN_SECONDS = 0.576;
-    public static final double DRIVE_AWAY_FROM_WALL_Seconds = 0.8;
     /**
-     * Whether the autonomous path performs the spin leg.
+     * Speed for encoder-based drive legs (DriveTrain.runTo), in inches per second.
      * <p>
-     * Deliberately false for the current game: the drive-points scoring path does not need a turn,
-     * so the robot drives straight in and stops. The spin itself is implemented and tested in
-     * DriveTrain.spinFor(), so this stays ready for the launch path, which does need the robot
-     * squared up to the element. Flip this to true when that path is added.
+     * 1.5 is what Corner_Start ran at the Dec 2 League Meet. It is very slow: 12 inches takes about
+     * 8 seconds. Raise it once someone has checked the robot still stops accurately.
      */
-    public static final boolean AUTO_SPIN_ENABLED = false;
+    public static final double AUTO_DRIVE_SPEED_IPS = 1.5;
+
+    /** Corner_Start: distance to drive out of the start zone, in inches. */
+    public static final double CORNER_DRIVE_INCHES = 12;
+
+    /**
+     * Wall_Start: distance to drive away from the wall before launching, in inches.
+     * <p>
+     * ESTIMATE, NOT MEASURED. Converted from the old time-based leg (0.5 power for 0.8 s) using
+     * the motor's rated speed. Measure on the field before trusting it.
+     */
+    public static final double WALL_AWAY_FROM_WALL_INCHES = 15;
+
+    /** Wall_Start: how long to run the launcher and intake to fire the pre-load, in seconds. */
+    public static final double WALL_LAUNCH_SECONDS = 3;
+
+    /** Wall_Start: how long to spin right after launching, in seconds. */
+    public static final double AUTO_TURN_SECONDS = 0.576;
+
+    /**
+     * Wall_Start: distance to drive after the spin, in inches.
+     * <p>
+     * ESTIMATE, NOT MEASURED. Converted from the old time-based leg (0.5 power for 0.75 s) using
+     * the motor's rated speed. Measure on the field before trusting it.
+     */
+    public static final double WALL_FINAL_DRIVE_INCHES = 14;
 }

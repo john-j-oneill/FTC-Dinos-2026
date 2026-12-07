@@ -171,7 +171,10 @@ public class DriveTrain {
     }
 
     public void runTo(double velocity_inps, double target_distance_in) {
-        double enc_wheel_ratio = (1.0/28.0/* Counts/rev */) * (1.0/20.0 /* Gear Ratio */) * 3.625 /* Wheel Dia inches */ * Math.PI;
+        // Inches of travel per encoder count.
+        double enc_wheel_ratio = (1.0 / RobotConstants.DRIVE_ENCODER_COUNTS_PER_REV)
+                * (1.0 / RobotConstants.DRIVE_GEAR_RATIO)
+                * RobotConstants.DRIVE_WHEEL_DIAMETER_IN * Math.PI;
         double velocity_enc = velocity_inps / enc_wheel_ratio;
 
         leftDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);

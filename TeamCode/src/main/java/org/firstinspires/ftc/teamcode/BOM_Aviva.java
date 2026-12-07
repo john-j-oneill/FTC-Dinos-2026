@@ -51,7 +51,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *                      match: up/down = adjust launch speed
  *                    Adjustments made in AUTO INIT carry into TeleOp.
  *   A / X            feed servo forward / back (centered when neither is held)
- *   Right trigger    launch speed from 80 below to 120 above the set speed
+ *   Right trigger    launch speed from 80 below to 120 above the set speed (LauncherTuning)
  *                    (set speed = LauncherTuning.DEFAULT_VELOCITY, 1180, plus the D-pad adjustment)
  *   B                toggle intake forward / off
  *   Left bumper      reverse intake while held (works even when the intake is toggled off)
@@ -76,11 +76,11 @@ public class BOM_Aviva extends LinearOpMode {
 
         driveTrain = new DriveTrain(this);
 
-        FlowerPicker = hardwareMap.get(Servo.class, "FlowerPicker");
-        Feed = hardwareMap.get(Servo.class, "Feed");
+        FlowerPicker = hardwareMap.get(Servo.class, RobotConstants.FLOWER_PICKER_SERVO_NAME);
+        Feed = hardwareMap.get(Servo.class, RobotConstants.FEED_SERVO_NAME);
 
-        FlowerPicker.setPosition(0.5);
-        Feed.setPosition(0.5);
+        FlowerPicker.setPosition(RobotConstants.FLOWER_PICKER_START);
+        Feed.setPosition(RobotConstants.FEED_STOP);
 
         boolean intakeOn = true;
         // Remember last loop's button state so one press flips the toggle once,
@@ -96,9 +96,9 @@ public class BOM_Aviva extends LinearOpMode {
 
             // ---------------- Driver (gamepad1) ----------------
             if (gamepad1.dpad_up) {
-                FlowerPicker.setPosition(0.55);
+                FlowerPicker.setPosition(RobotConstants.FLOWER_PICKER_UP);
             } else if (gamepad1.dpad_down) {
-                FlowerPicker.setPosition(0.167);
+                FlowerPicker.setPosition(RobotConstants.FLOWER_PICKER_DOWN);
             }
 
             double drive = -gamepad1.left_stick_y;
@@ -112,25 +112,26 @@ public class BOM_Aviva extends LinearOpMode {
             lastB = gamepad2.b;
 
             if (gamepad2.a) {
-                Feed.setPosition(1.0);
+                Feed.setPosition(RobotConstants.FEED_FORWARD);
             } else if (gamepad2.x) {
-                Feed.setPosition(0.0);
+                Feed.setPosition(RobotConstants.FEED_BACKWARD);
             } else {
-                Feed.setPosition(0.5);
+                Feed.setPosition(RobotConstants.FEED_STOP);
             }
 
             AdjustableNumbers.update(gamepad2, false);
             double setSpeed = AdjustableNumbers.LAUNCH_SPEED.value(); // ticks per second
             double launch = setSpeed;
-            if (gamepad2.right_trigger > 0.1) {
-                // Same range as before (1100-1300 at the default 1180), but follows the set speed.
-                launch = setSpeed - 80 + (gamepad2.right_trigger * 200); // ticks per second
+            if (gamepad2.right_trigger > LauncherTuning.TRIGGER_DEADZONE) {
+                // 1100-1300 at the default 1180; the range follows the set speed.
+                double range = LauncherTuning.TRIGGER_BELOW + LauncherTuning.TRIGGER_ABOVE;
+                launch = setSpeed - LauncherTuning.TRIGGER_BELOW + gamepad2.right_trigger * range;
             }
             double intake;
             if (gamepad2.left_bumper) {
-                intake = -1;  // reverse, e.g. to clear a jam
+                intake = -RobotConstants.INTAKE_POWER; // reverse, e.g. to clear a jam
             } else if (intakeOn) {
-                intake = 1.0; // forward
+                intake = RobotConstants.INTAKE_POWER;  // forward
             } else {
                 intake = 0;   // off
             }

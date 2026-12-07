@@ -37,4 +37,13 @@ public final class LauncherTuning {
 
     /** Largest D-pad adjustment allowed either way, in ticks/sec. */
     public static double ADJUST_MAX = 200;
+
+    // Operator right trigger: a fully pulled trigger gives the set speed + TRIGGER_ABOVE, a barely
+    // pulled one gives the set speed - TRIGGER_BELOW. Below TRIGGER_DEADZONE it is ignored.
+    /** How far below the set speed a barely pulled trigger goes, in ticks/sec. */
+    public static double TRIGGER_BELOW = 80;
+    /** How far above the set speed a fully pulled trigger goes, in ticks/sec. */
+    public static double TRIGGER_ABOVE = 120;
+    /** Trigger travel (0 to 1) ignored as resting noise. */
+    public static double TRIGGER_DEADZONE = 0.1;
 }
