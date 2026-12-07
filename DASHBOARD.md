@@ -4,13 +4,18 @@ We use [FTC Dashboard](https://github.com/acmerobotics/ftc-dashboard) (version 0
 
 ## ⚠️ Turn it off before every event
 
-**Rule R704 D** of the 2026-27 game manual allows streaming only through the Driver Station app, and names FTC Dashboard as a prohibited third-party streaming service. Before every event, do this, or have the local robot inspector check it:
+Rule **R704 D** of the BIOBUZZ Competition Manual (version TU12) says:
 
-1. **Disable the Dashboard.** On the Driver Station, run the TeleOp **"Enable/Disable Dashboard"** (group "Dashboard") and press Start. It switches between enabled and disabled. Or use **Disable Dashboard** in the Robot Controller app's menu.
+> Software may only stream robot control data, debugging data, and telemetry to and from the ROBOT using the FTC Driver Station Application. Additional logging/streaming services, such as those hosted by third party plugins and tools such as FTC Dashboard, FTControl Panels, and others are prohibited.
+
+The rule isn't limited to matches, so treat the Dashboard as off for the **whole event, pits included**. (The Dashboard's own [competition notes](https://github.com/acmerobotics/ftc-dashboard/blob/master/docs/competition.md) mention pit use, but they were written for an older, narrower rule.)
+
+Before every event, do this, or have the local robot inspector check it:
+
+1. **Disable the Dashboard.** On the Driver Station, run the TeleOp **"Enable/Disable Dashboard"** (group "Dashboard") and press Start. It switches between enabled and disabled. Or use **Disable Dashboard** in the Robot Controller app's menu. The Dashboard's authors provide these for exactly this purpose.
 2. **Check it.** The Robot Controller screen should say **"Dashboard: disabled"**. If it says "server attached", it's still on.
-3. **Set the code switch to false.** In `TeamCode/.../Dashboard.java`, set `ENABLED = false` and deploy. This marks the build as an event build. Step 1 is what actually turns the Dashboard off.
 
-The disabled setting is saved on the Control Hub and survives restarts until someone enables it again. Re-check before each event, because enabling it at practice also sticks.
+No code change is needed. The disabled setting is saved on the Control Hub and survives restarts until someone enables it again. Re-check before each event, because enabling it at practice also sticks.
 
 What "disabled" means in Dashboard 0.6.0 (from the library source):
 - The Dashboard ignores all telemetry, config changes, gamepad input and camera frames, and stops its background tasks.
@@ -29,5 +34,5 @@ Edits in the Dashboard are lost when the Robot Controller app restarts. When you
 
 ## How the code is organized
 
-- `Dashboard.java` is the only class that talks to FTC Dashboard. It has the `ENABLED` switch, `wrap(telemetry)` and `streamCamera(source, maxFps)`. Go through it rather than calling `FtcDashboard` directly.
+- `Dashboard.java` is the only class that talks to FTC Dashboard. It has `wrap(telemetry)` and `streamCamera(source, maxFps)`. Go through it rather than calling `FtcDashboard` directly.
 - Tunable values go in `public static` (not `final`) fields of a class marked `@Config("Group Name")`, like `LauncherTuning`. Code has to read them every loop for edits to take effect.

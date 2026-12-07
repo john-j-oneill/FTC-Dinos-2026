@@ -67,7 +67,7 @@ public class BOM_Aviva extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        // Also sends telemetry to FTC Dashboard when Dashboard.ENABLED is true.
+        // Also sends telemetry to FTC Dashboard (dropped by the library while it is disabled).
         telemetry = Dashboard.wrap(telemetry);
 
         driveTrain = new DriveTrain(this);
