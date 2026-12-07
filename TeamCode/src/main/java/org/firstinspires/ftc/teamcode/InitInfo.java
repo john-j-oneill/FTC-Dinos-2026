@@ -54,13 +54,13 @@ public final class InitInfo {
         if (isAuto) {
             AdjustableNumbers.reset();
         }
-        boolean carriedOver = !isAuto && AdjustableNumbers.launchAdjust() != 0;
+        boolean carriedOver = !isAuto && AdjustableNumbers.anyAdjusted();
 
         while (opMode.opModeInInit()) {
             AdjustableNumbers.update(opMode.gamepad2, true);
             AdjustableNumbers.addInitTelemetry(opMode.telemetry);
             if (carriedOver) {
-                opMode.telemetry.addLine("    (adjustment kept from the previous OpMode)");
+                opMode.telemetry.addLine("    (adjustments kept from the previous OpMode)");
             }
             opMode.telemetry.addLine("");
 

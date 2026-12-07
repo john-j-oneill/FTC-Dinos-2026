@@ -46,9 +46,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   D-pad up/down    flower picker (it changes the robot's perimeter, so the driver owns it)
  *
  * Operator (gamepad2):
- *   D-pad up/down    raise/lower the launch speed, in INIT or during the match
- *   D-pad left       reset that adjustment to 0 (INIT only)
- *                    Adjustments made in AUTO INIT carry into TeleOp; see AdjustableNumbers.
+ *   D-pad            adjustable numbers (see AdjustableNumbers):
+ *                      INIT: right = next number, up/down = adjust, left = reset to 0
+ *                      match: up/down = adjust launch speed
+ *                    Adjustments made in AUTO INIT carry into TeleOp.
  *   A / X            feed servo forward / back (centered when neither is held)
  *   Right trigger    launch speed from 80 below to 120 above the set speed
  *                    (set speed = LauncherTuning.DEFAULT_VELOCITY, 1180, plus the D-pad adjustment)
@@ -119,7 +120,7 @@ public class BOM_Aviva extends LinearOpMode {
             }
 
             AdjustableNumbers.update(gamepad2, false);
-            double setSpeed = AdjustableNumbers.launchSetpoint(); // ticks per second
+            double setSpeed = AdjustableNumbers.LAUNCH_SPEED.value(); // ticks per second
             double launch = setSpeed;
             if (gamepad2.right_trigger > 0.1) {
                 // Same range as before (1100-1300 at the default 1180), but follows the set speed.
