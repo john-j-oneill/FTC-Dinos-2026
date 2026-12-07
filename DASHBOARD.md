@@ -12,14 +12,16 @@ The rule isn't limited to matches, so treat the Dashboard as off for the **whole
 
 Before every event, do this, or have the local robot inspector check it:
 
-1. **Disable the Dashboard.** On the Driver Station, run the TeleOp **"Enable/Disable Dashboard"** (group "Dashboard") and press Start. It switches between enabled and disabled. Or use **Disable Dashboard** in the Robot Controller app's menu. The Dashboard's authors provide these for exactly this purpose.
-2. **Check it.** The Robot Controller screen should say **"Dashboard: disabled"**. If it says "server attached", it's still on.
+1. **Check it from the Driver Station.** Select the TeleOp **"Enable/Disable Dashboard"** (group "Dashboard") and press **INIT** only. The Driver Station shows *"Dashboard is currently enabled. Press Start to disable it."* or *"...currently disabled. Press Start to enable it."*
+2. **If it says enabled, press Start** to disable it, then INIT it again to confirm. **If it already says disabled, press Stop.** Start always switches it, so pressing Start here would turn it back on.
+
+The Dashboard's authors added this TeleOp for exactly this purpose. (A phone used as the Robot Controller also has a Disable Dashboard menu item and shows "Dashboard: disabled" on its screen, but a Control Hub has no screen, so use the Driver Station check.)
 
 No code change is needed. The disabled setting is saved on the Control Hub and survives restarts until someone enables it again. Re-check before each event, because enabling it at practice also sticks.
 
 What "disabled" means in Dashboard 0.6.0 (from the library source):
 - The Dashboard ignores all telemetry, config changes, gamepad input and camera frames, and stops its background tasks.
-- The `/dash` page **still loads** in a browser, and the library's connection port stays open, but it only answers "disabled". Visiting the page is not a valid check; use the status line from step 2.
+- The `/dash` page **still loads** in a browser, and the library's connection port stays open, but it only answers "disabled". Visiting the page is not a valid check; use the Driver Station check above.
 - To have no Dashboard code in the app at all, you'd have to remove the library from the build. If an inspector asks for that, ask Coach. `Dashboard.java` and `LauncherTuning.java` import the library, so deleting the Gradle line alone breaks the build.
 
 ## Using it at practice

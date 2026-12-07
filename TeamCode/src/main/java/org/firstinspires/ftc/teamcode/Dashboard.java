@@ -13,9 +13,9 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
  *
  * While practicing, open http://192.168.43.1:8080/dash on a laptop joined to the robot's Wi-Fi.
  *
- * NOT LEGAL AT EVENTS (rule R704 D). Before every event, disable the Dashboard: run the
- * "Enable/Disable Dashboard" TeleOp on the Driver Station, or use Disable Dashboard in the Robot
- * Controller menu, and confirm the Robot Controller screen says "Dashboard: disabled".
+ * NOT LEGAL AT EVENTS (rule R704 D). Before every event, INIT the "Enable/Disable Dashboard"
+ * TeleOp on the Driver Station: it says whether the Dashboard is enabled. Press Start only if it
+ * is enabled (Start toggles it); otherwise press Stop.
  * While disabled, the library itself drops everything these methods send, so no code change is
  * needed. Details in DASHBOARD.md.
  */
