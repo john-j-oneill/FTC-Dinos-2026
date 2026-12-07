@@ -48,7 +48,7 @@ public class Wall_Start extends LinearOpMode {
         // Drive away from the wall.
         telemetry.addLine("Driving away from the wall");
         telemetry.update();
-        driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_AWAY_FROM_WALL_INCHES);
+        driveTrain.runTo(RobotConstants.WALL_DRIVE_SPEED_IPS, RobotConstants.WALL_AWAY_FROM_WALL_INCHES);
 
         // Launch the pre-load: run the feed servo and the intake while the launcher keeps spinning.
         telemetry.addLine("Launching");
@@ -61,12 +61,12 @@ public class Wall_Start extends LinearOpMode {
         // Spin right to face the element.
         telemetry.addLine("Spinning right");
         telemetry.update();
-        driveTrain.spinTo(RobotConstants.AUTO_TURN_SPEED_IPS, RobotConstants.WALL_SPIN_WHEEL_INCHES);
+        driveTrain.spinTo(RobotConstants.WALL_TURN_SPEED_IPS, RobotConstants.WALL_SPIN_WHEEL_INCHES);
 
         // Drive forward.
         telemetry.addLine("Driving forward");
         telemetry.update();
-        driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_FINAL_DRIVE_INCHES);
+        driveTrain.runTo(RobotConstants.WALL_DRIVE_SPEED_IPS, RobotConstants.WALL_FINAL_DRIVE_INCHES);
 
         // Complete - DriveTrain has already braked both wheels to a stop.
         telemetry.addLine("Complete");

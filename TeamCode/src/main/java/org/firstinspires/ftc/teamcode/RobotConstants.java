@@ -121,12 +121,24 @@ public final class RobotConstants {
     // --------------------------------------------------------------------------------------------
 
     /**
-     * Speed for encoder-based drive legs (DriveTrain.runTo), in inches per second.
+     * Corner_Start: drive speed (DriveTrain.runTo), in inches per second.
      * <p>
      * 1.5 is what Corner_Start ran at the Dec 2 League Meet. It is very slow: 12 inches takes about
      * 8 seconds. Raise it once someone has checked the robot still stops accurately.
      */
     public static final double AUTO_DRIVE_SPEED_IPS = 1.5;
+
+    // Wall_Start path. Assumes the robot starts touching the alliance-side wall, facing the HIVE.
+    // Field facts (TU12 manual, section 9): tiles are 24 in; the HIVE is in the middle of the field,
+    // and its near edge is roughly 47 in from the alliance wall. An 18 in robot starting at the wall
+    // has about 29 in of clear floor in front of it before reaching the HIVE.
+
+    /**
+     * Wall_Start: drive speed, in inches per second. About a fifth of the drive's top speed
+     * (roughly 57 in/s for a 300 rpm wheel of 3.625 in), so the wheels shouldn't slip and the robot
+     * stops close to where it's told. Raise it once the distances are dialed in.
+     */
+    public static final double WALL_DRIVE_SPEED_IPS = 12;
 
     /** Corner_Start: distance to drive out of the start zone, in inches. */
     public static final double CORNER_DRIVE_INCHES = 12;
@@ -134,31 +146,35 @@ public final class RobotConstants {
     /**
      * Wall_Start: distance to drive away from the wall before launching, in inches.
      * <p>
-     * ESTIMATE, NOT MEASURED. Converted from the old time-based leg (0.5 power for 0.8 s) using
-     * the motor's rated speed. Measure on the field before trusting it.
+     * Any distance earns LEAVE (no longer touching the wall). Must stay well under ~29 in or the
+     * robot reaches the HIVE. The right value is wherever the launcher scores from, which only a
+     * test on the field can tell. 15 is a starting guess.
      */
     public static final double WALL_AWAY_FROM_WALL_INCHES = 15;
 
     /** Wall_Start: how long to run the launcher and intake to fire the pre-load, in seconds. */
     public static final double WALL_LAUNCH_SECONDS = 3;
 
-    /** Wheel speed for encoder-based spins (DriveTrain.spinTo), in inches per second. */
-    public static final double AUTO_TURN_SPEED_IPS = 1.5;
+    /** Wall_Start: wheel speed while spinning, in inches per second. Slower than driving, since
+     *  spins slip more. */
+    public static final double WALL_TURN_SPEED_IPS = 8;
 
     /**
      * Wall_Start: how far each wheel rolls during the spin right after launching, in inches.
      * <p>
-     * ESTIMATE, NOT MEASURED. Converted from the old time-based spin (0.5 power for 0.576 s)
-     * using the same rough speed as the drive-leg estimates. Measure on the field: adjust until
-     * the robot ends up facing the right way.
+     * A quarter turn (90 degrees) needs each wheel to roll pi x track width / 4, where track
+     * width is the distance between the two drive wheels. 11 in is a quarter turn for a track
+     * width of about 14 in, which fits an 18 in robot. Measure the track width to check it, then
+     * fine-tune on the field until the robot ends up facing the right way.
      */
     public static final double WALL_SPIN_WHEEL_INCHES = 11;
 
     /**
      * Wall_Start: distance to drive after the spin, in inches.
      * <p>
-     * ESTIMATE, NOT MEASURED. Converted from the old time-based leg (0.5 power for 0.75 s) using
-     * the motor's rated speed. Measure on the field before trusting it.
+     * After a right turn the robot drives parallel to the alliance wall, clear of the HIVE.
+     * 14 in is a starting guess (a bit over half a tile); set it to wherever the robot should end
+     * up.
      */
     public static final double WALL_FINAL_DRIVE_INCHES = 14;
 }
