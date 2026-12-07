@@ -24,7 +24,7 @@ No code change is needed. The disabled setting is saved on the Control Hub and s
 What "disabled" means in Dashboard 0.6.0 (from the library source):
 - The Dashboard ignores all telemetry, config changes, gamepad input and camera frames, and stops its background tasks.
 - The `/dash` page **still loads** in a browser, and the library's connection port stays open, but it only answers "disabled". Visiting the page is not a valid check; use the Driver Station check above.
-- To have no Dashboard code in the app at all, you'd have to remove the library from the build. If an inspector asks for that, ask Coach Dr. John. `Dashboard.java` and `LauncherTuning.java` import the library, so deleting the Gradle line alone breaks the build.
+- To have no Dashboard code in the app at all, you'd have to remove the library from the build. If an inspector asks for that, ask Coach Dr. Inspector John. `Dashboard.java` and `LauncherTuning.java` import the library, so deleting the Gradle line alone breaks the build.
 
 ## Using it at practice
 
