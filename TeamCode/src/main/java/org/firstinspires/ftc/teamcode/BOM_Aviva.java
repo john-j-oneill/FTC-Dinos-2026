@@ -46,11 +46,12 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   D-pad up/down    flower picker (it changes the robot's perimeter, so the driver owns it)
  *
  * Operator (gamepad2):
- *   D-pad up/down    raise/lower the launch speed for this match, in INIT or during the match
- *                    (steps of LauncherTuning.ADJUST_STEP; resets every INIT)
+ *   D-pad up/down    raise/lower the launch speed, in INIT or during the match
+ *   D-pad left       reset that adjustment to 0 (INIT only)
+ *                    Adjustments made in AUTO INIT carry into TeleOp; see AdjustableNumbers.
  *   A / X            feed servo forward / back (centered when neither is held)
  *   Right trigger    launch speed from 80 below to 120 above the set speed
- *                    (set speed = LauncherTuning.DEFAULT_VELOCITY, 1180, plus the INIT adjustment)
+ *                    (set speed = LauncherTuning.DEFAULT_VELOCITY, 1180, plus the D-pad adjustment)
  *   B                toggle intake forward / off
  *   Left bumper      reverse intake while held (works even when the intake is toggled off)
  *
@@ -66,9 +67,6 @@ public class BOM_Aviva extends LinearOpMode {
 
     private Servo FlowerPicker;
     private Servo Feed;
-
-    /** Operator's launch speed adjustment for this match (D-pad, INIT or match). Ticks/sec. */
-    private double launchAdjust;
 
     @Override
     public void runOpMode() {
@@ -88,10 +86,9 @@ public class BOM_Aviva extends LinearOpMode {
         // instead of flipping it every loop while the button is held.
         boolean lastB = false;
 
-        // Show pre-match checks (both controllers, battery, Dashboard) until START, and let the
-        // operator adjust the launch speed for this match. Starts from no adjustment every INIT.
-        launchAdjust = 0;
-        InitInfo.waitForStart(this, 2, this::adjustLaunchSpeedDuringInit);
+        // Show the operator's adjustable numbers and the pre-match checks (both controllers,
+        // battery, Dashboard) until START.
+        InitInfo.waitForStart(this, 2);
         runtime.reset();
 
         while (opModeIsActive()) {
@@ -121,8 +118,8 @@ public class BOM_Aviva extends LinearOpMode {
                 Feed.setPosition(0.5);
             }
 
-            adjustLaunchSpeed();
-            double setSpeed = LauncherTuning.DEFAULT_VELOCITY + launchAdjust; // ticks per second
+            AdjustableNumbers.update(gamepad2, false);
+            double setSpeed = AdjustableNumbers.launchSetpoint(); // ticks per second
             double launch = setSpeed;
             if (gamepad2.right_trigger > 0.1) {
                 // Same range as before (1100-1300 at the default 1180), but follows the set speed.
@@ -143,7 +140,7 @@ public class BOM_Aviva extends LinearOpMode {
             telemetry.addData("Intake", gamepad2.left_bumper ? "REVERSE" : (intakeOn ? "FORWARD" : "OFF  (gamepad2 B)"));
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", driveTrain.getLeftPower(), driveTrain.getRightPower());
             telemetry.addData("Mech", "launch (%.2f), intake  (%.2f)", launch, intake);
-            telemetry.addData("Launch set", "%.0f (%+.0f, gamepad2 D-pad)", setSpeed, launchAdjust);
+            AdjustableNumbers.addTelemetry(telemetry);
             double launchVelocity = driveTrain.GetLaunchSpeed();
             telemetry.addData("Vel", "launch (%.2f) ticks per second", launchVelocity);
             // Plain numbers, so FTC Dashboard can graph target against actual while tuning.
@@ -155,25 +152,5 @@ public class BOM_Aviva extends LinearOpMode {
 
         driveTrain.SetMechTechSpeed(0, 0);
         driveTrain.stop();
-    }
-
-    /** Runs on every INIT refresh: D-pad adjustment, plus a line on the INIT screen. */
-    private void adjustLaunchSpeedDuringInit() {
-        adjustLaunchSpeed();
-        telemetry.addLine(String.format("Launch speed: %.0f ticks/sec (%+.0f)",
-                LauncherTuning.DEFAULT_VELOCITY + launchAdjust, launchAdjust));
-        telemetry.addLine("    Operator: D-pad up/down to adjust for this match.");
-    }
-
-    /** Operator's D-pad nudges this match's launch speed. Called in INIT and every match loop. */
-    private void adjustLaunchSpeed() {
-        if (gamepad2.dpadUpWasPressed()) {
-            launchAdjust += LauncherTuning.ADJUST_STEP;
-        }
-        if (gamepad2.dpadDownWasPressed()) {
-            launchAdjust -= LauncherTuning.ADJUST_STEP;
-        }
-        double max = LauncherTuning.ADJUST_MAX;
-        launchAdjust = Math.max(-max, Math.min(max, launchAdjust));
     }
 }

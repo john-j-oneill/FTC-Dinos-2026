@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
@@ -14,6 +15,7 @@ import java.util.List;
  *
  * Every OpMode calls InitInfo.waitForStart(this, gamepadsNeeded) in place of waitForStart().
  * Until START is pressed, the screen refreshes several times a second with:
+ *   - the operator's adjustable numbers (see AdjustableNumbers)
  *   - problems first, loudly (missing controller, low battery, Dashboard enabled)
  *   - then the things that are fine
  * so the drive team can fix things in the moment, e.g. plug in a controller and watch the
@@ -38,27 +40,30 @@ public final class InitInfo {
     }
 
     /**
-     * Use instead of waitForStart(). Shows the pre-match checks, refreshed live, until the
-     * drive team presses START (or STOP).
+     * Use instead of waitForStart(). Shows the operator's adjustable numbers and the pre-match
+     * checks, refreshed live, until the drive team presses START (or STOP).
+     * <p>
+     * In an @Autonomous OpMode this first resets the adjustable numbers, since auto INIT is the
+     * start of a match. In TeleOp they carry over from auto. See AdjustableNumbers.
      *
      * @param opMode         the OpMode, usually {@code this}
      * @param gamepadsNeeded 0 for autonomous, 1 for driver only, 2 for driver and operator
      */
     public static void waitForStart(LinearOpMode opMode, int gamepadsNeeded) {
-        waitForStart(opMode, gamepadsNeeded, null);
-    }
+        boolean isAuto = opMode.getClass().isAnnotationPresent(Autonomous.class);
+        if (isAuto) {
+            AdjustableNumbers.reset();
+        }
+        boolean carriedOver = !isAuto && AdjustableNumbers.launchAdjust() != 0;
 
-    /**
-     * Same as {@link #waitForStart(LinearOpMode, int)}, plus an OpMode-specific step run on every
-     * refresh before the checks, e.g. to let the operator adjust a setting during INIT. It can read
-     * the gamepads and add its own telemetry lines, which appear at the top of the screen.
-     */
-    public static void waitForStart(LinearOpMode opMode, int gamepadsNeeded, Runnable initStep) {
         while (opMode.opModeInInit()) {
-            if (initStep != null) {
-                initStep.run();
-                opMode.telemetry.addLine("");
+            AdjustableNumbers.update(opMode.gamepad2, true);
+            AdjustableNumbers.addInitTelemetry(opMode.telemetry);
+            if (carriedOver) {
+                opMode.telemetry.addLine("    (adjustment kept from the previous OpMode)");
             }
+            opMode.telemetry.addLine("");
+
             addChecks(opMode, gamepadsNeeded);
             opMode.telemetry.update();
             opMode.sleep(REFRESH_MS);

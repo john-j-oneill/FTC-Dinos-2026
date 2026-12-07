@@ -28,7 +28,7 @@ public final class LauncherTuning {
 
     /**
      * Launch speed in ticks per second when the operator isn't using the right trigger, before
-     * the operator's D-pad adjustment (see BOM_Aviva).
+     * the operator's D-pad adjustment (see AdjustableNumbers).
      */
     public static double DEFAULT_VELOCITY = 1180;
 
