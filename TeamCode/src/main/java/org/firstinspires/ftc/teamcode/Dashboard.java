@@ -15,14 +15,18 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
  * NOT LEGAL AT EVENTS. Rule R704 D of the 2026-27 game manual allows streaming only through the
  * Driver Station app, and names FTC Dashboard as a prohibited third-party streaming service.
  * Before every event:
- *   1. Set ENABLED below to false and redeploy.
- *   2. Turn off the Dashboard library's own server too. It starts by itself whenever the library
- *      is in the app, whatever ENABLED says. See DASHBOARD.md at the top of the repository.
- * Or have both checked with the local robot inspector.
+ *   1. Disable the Dashboard: run the "Enable/Disable Dashboard" TeleOp on the Driver Station,
+ *      or use Disable Dashboard in the Robot Controller menu. Confirm the Robot Controller screen
+ *      says "Dashboard: disabled". This is the step that matters.
+ *   2. Set ENABLED below to false and redeploy, to mark the build as an event build.
+ * Or have it checked with the local robot inspector. Details in DASHBOARD.md.
  */
 public final class Dashboard {
 
-    /** Must be false at events. See the comment above. */
+    /**
+     * Must be false at events. On its own this does NOT turn the Dashboard off: it only stops our
+     * code from calling it. See the comment above.
+     */
     public static final boolean ENABLED = true;
 
     private Dashboard() {

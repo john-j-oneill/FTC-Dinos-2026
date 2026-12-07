@@ -4,12 +4,18 @@ We use [FTC Dashboard](https://github.com/acmerobotics/ftc-dashboard) (version 0
 
 ## ⚠️ Turn it off before every event
 
-**Rule R704 D** of the 2026-27 game manual allows streaming only through the Driver Station app, and names FTC Dashboard as a prohibited third-party streaming service. Before every event, either do **both** of these, or have the local robot inspector check them:
+**Rule R704 D** of the 2026-27 game manual allows streaming only through the Driver Station app, and names FTC Dashboard as a prohibited third-party streaming service. Before every event, do this, or have the local robot inspector check it:
 
-1. **Set the code switch to false.** In `TeamCode/.../Dashboard.java`, set `ENABLED = false` and deploy to the robot. Our OpModes then stop sending telemetry and camera frames to the Dashboard.
-2. **Turn off the Dashboard's own server.** The library starts its web server by itself whenever it's built into the app, whatever `ENABLED` says. Turn it off in the Robot Controller app's menu (the Dashboard adds an Enable/Disable Dashboard item). Then check that `http://192.168.43.1:8080/dash` no longer loads from a laptop on the robot's Wi-Fi.
+1. **Disable the Dashboard.** On the Driver Station, run the TeleOp **"Enable/Disable Dashboard"** (group "Dashboard") and press Start. It switches between enabled and disabled. Or use **Disable Dashboard** in the Robot Controller app's menu.
+2. **Check it.** The Robot Controller screen should say **"Dashboard: disabled"**. If it says "server attached", it's still on.
+3. **Set the code switch to false.** In `TeamCode/.../Dashboard.java`, set `ENABLED = false` and deploy. This marks the build as an event build. Step 1 is what actually turns the Dashboard off.
 
-Don't remove the Gradle dependency to turn it off. `Dashboard.java` and `LauncherTuning.java` import the library, so the code won't compile without it.
+The disabled setting is saved on the Control Hub and survives restarts until someone enables it again. Re-check before each event, because enabling it at practice also sticks.
+
+What "disabled" means in Dashboard 0.6.0 (from the library source):
+- The Dashboard ignores all telemetry, config changes, gamepad input and camera frames, and stops its background tasks.
+- The `/dash` page **still loads** in a browser, and the library's connection port stays open, but it only answers "disabled". Visiting the page is not a valid check; use the status line from step 2.
+- To have no Dashboard code in the app at all, you'd have to remove the library from the build. If an inspector asks for that, ask Coach. `Dashboard.java` and `LauncherTuning.java` import the library, so deleting the Gradle line alone breaks the build.
 
 ## Using it at practice
 
