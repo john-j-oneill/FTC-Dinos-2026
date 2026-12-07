@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.Servo;
 
 /*
  * Autonomous OpMode: drive away from the wall, launch the pre-load, spin to face the element, and
@@ -22,11 +23,16 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 public class Wall_Start extends LinearOpMode {
 
     private DriveTrain driveTrain;
+    private Servo Feed;
 
     @Override
     public void runOpMode() {
         // Looks up the drive motors and applies the shared direction and braking configuration.
         driveTrain = new DriveTrain(this);
+
+        // Feed servo pushes the pre-load into the launcher, like the operator's A button in TeleOp.
+        Feed = hardwareMap.get(Servo.class, RobotConstants.FEED_SERVO_NAME);
+        Feed.setPosition(RobotConstants.FEED_STOP);
 
         // Show adjustable numbers and pre-match checks (battery, Dashboard) until START.
         InitInfo.waitForStart(this, 0);
@@ -44,11 +50,13 @@ public class Wall_Start extends LinearOpMode {
         telemetry.update();
         driveTrain.runTo(RobotConstants.AUTO_DRIVE_SPEED_IPS, RobotConstants.WALL_AWAY_FROM_WALL_INCHES);
 
-        // Launch the pre-load: run the intake while the launcher keeps spinning.
+        // Launch the pre-load: run the feed servo and the intake while the launcher keeps spinning.
         telemetry.addLine("Launching");
         telemetry.update();
+        Feed.setPosition(RobotConstants.FEED_FORWARD);
         driveTrain.launchFor(launchVelocity, RobotConstants.INTAKE_POWER,
                 RobotConstants.WALL_LAUNCH_SECONDS);
+        Feed.setPosition(RobotConstants.FEED_STOP);
 
         // Spin right to face the element.
         telemetry.addLine("Spinning right");
