@@ -83,11 +83,8 @@ public class BOM_Aviva extends LinearOpMode {
         // instead of flipping it every loop while the button is held.
         boolean lastB = false;
 
-        telemetry.addData("Status", "Initialized");
-        Dashboard.addStatusLine(telemetry);
-        telemetry.update();
-
-        waitForStart();
+        // Show pre-match checks (both controllers, battery, Dashboard) until START.
+        InitInfo.waitForStart(this, 2);
         runtime.reset();
 
         while (opModeIsActive()) {

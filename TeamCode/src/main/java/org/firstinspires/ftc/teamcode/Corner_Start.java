@@ -26,13 +26,8 @@ public class Corner_Start extends LinearOpMode {
         // Looks up the drive motors and applies the shared direction and braking configuration.
         driveTrain = new DriveTrain(this);
 
-        telemetry.addData("Status", "Initialized");
-        Dashboard.addStatusLine(telemetry);
-        telemetry.addData("Path", "Waiting for START");
-        telemetry.update();
-
-        // Wait for the game to start (driver presses START)
-        waitForStart();
+        // Show pre-match checks (battery, Dashboard) until the driver presses START.
+        InitInfo.waitForStart(this, 0);
 
         // Each maneuver powers the wheels off when it finishes, and ends early if the driver presses
         // STOP or the match clock expires.

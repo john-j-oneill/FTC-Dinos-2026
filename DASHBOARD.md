@@ -17,7 +17,7 @@ Before every event, do this, or have the local robot inspector check it:
 
 The Dashboard's authors added this TeleOp for exactly this purpose. (A phone used as the Robot Controller also has a Disable Dashboard menu item and shows "Dashboard: disabled" on its screen, but a Control Hub has no screen, so use the Driver Station check.)
 
-Our OpModes (`BOM_Aviva`, `Corner_Start`, `Wall_Start`) also show the state on the Driver Station when you press INIT: either "Dashboard: disabled (OK for events)" or a "DASHBOARD ENABLED - NOT LEGAL AT EVENTS" warning. Glance at it before every match. New OpModes should call `Dashboard.addStatusLine(telemetry)` in their init telemetry too.
+Our OpModes (`BOM_Aviva`, `Corner_Start`, `Wall_Start`) also show the state on the Driver Station when you press INIT: either "Dashboard: disabled (OK for events)" or a "DASHBOARD ENABLED - NOT LEGAL AT EVENTS" warning. Glance at it before every match. New OpModes should use `InitInfo.waitForStart(this, gamepadsNeeded)` in place of `waitForStart()` to get this (and the controller and battery checks) too.
 
 No code change is needed. The disabled setting is saved on the Control Hub and survives restarts until someone enables it again. Re-check before each event, because enabling it at practice also sticks.
 

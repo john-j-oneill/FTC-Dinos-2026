@@ -13,6 +13,8 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
  *
  * While practicing, open http://192.168.43.1:8080/dash on a laptop joined to the robot's Wi-Fi.
  *
+ * InitInfo warns on the Driver Station during INIT if the Dashboard is enabled.
+ *
  * NOT LEGAL AT EVENTS (rule R704 D). Before every event, INIT the "Enable/Disable Dashboard"
  * TeleOp on the Driver Station: it says whether the Dashboard is enabled. Press Start only if it
  * is enabled (Start toggles it); otherwise press Stop.
@@ -37,19 +39,6 @@ public final class Dashboard {
     public static boolean isEnabled() {
         FtcDashboard dashboard = FtcDashboard.getInstance();
         return dashboard != null && dashboard.isEnabled();
-    }
-
-    /**
-     * Adds a line saying whether the Dashboard is enabled. Call it in every OpMode's init
-     * telemetry, so the drive team sees the state on the Driver Station before every match.
-     */
-    public static void addStatusLine(Telemetry telemetry) {
-        if (isEnabled()) {
-            telemetry.addLine("!!! DASHBOARD ENABLED - NOT LEGAL AT EVENTS !!!");
-            telemetry.addLine("Fix: INIT the Enable/Disable Dashboard TeleOp, press Start.");
-        } else {
-            telemetry.addLine("Dashboard: disabled (OK for events)");
-        }
     }
 
     /** Streams a camera to the Dashboard (ignored by the library while it is disabled). */
