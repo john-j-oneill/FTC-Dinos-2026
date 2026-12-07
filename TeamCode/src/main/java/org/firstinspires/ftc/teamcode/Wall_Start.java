@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
 
 /*
- * Autonomous OpMode: drive away from the wall, launch the pre-load, spin to face the element, and
- * drive forward.
+ * Autonomous OpMode: drive away from the wall, launch the pre-load, then turn and drive toward the
+ * LOADING ZONE to PARK.
  *
  * All driving goes through DriveTrain, which is shared with BOM_Aviva, so this OpMode uses the same
  * motor names and the same left/right direction convention as teleop. Distances, speeds and times
@@ -58,13 +58,13 @@ public class Wall_Start extends LinearOpMode {
                 RobotConstants.WALL_LAUNCH_SECONDS);
         Feed.setPosition(RobotConstants.FEED_SERVO_STOP);
 
-        // Spin right to face the element.
+        // Spin right to point toward the LOADING ZONE.
         telemetry.addLine("Spinning right");
         telemetry.update();
         driveTrain.spinTo(RobotConstants.WALL_TURN_SPEED_IPS, RobotConstants.WALL_SPIN_WHEEL_INCHES);
 
-        // Drive forward.
-        telemetry.addLine("Driving forward");
+        // Drive toward the LOADING ZONE to PARK.
+        telemetry.addLine("Driving toward the loading zone");
         telemetry.update();
         driveTrain.runTo(RobotConstants.WALL_DRIVE_SPEED_IPS, RobotConstants.WALL_FINAL_DRIVE_INCHES);
 

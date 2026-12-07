@@ -162,19 +162,15 @@ public final class RobotConstants {
     /**
      * Wall_Start: how far each wheel rolls during the spin right after launching, in inches.
      * <p>
-     * A quarter turn (90 degrees) needs each wheel to roll pi x track width / 4, where track
-     * width is the distance between the two drive wheels. 11 in is a quarter turn for a track
-     * width of about 14 in, which fits an 18 in robot. Measure the track width to check it, then
-     * fine-tune on the field until the robot ends up facing the right way.
+     * The goal is to point the robot toward the LOADING ZONE for PARK. How far each wheel has to
+     * roll for a given angle depends on the track width (the distance between the two drive
+     * wheels). 11 in is a starting guess; whether it is the right angle is for the team to work out.
      */
     public static final double WALL_SPIN_WHEEL_INCHES = 11;
 
     /**
-     * Wall_Start: distance to drive after the spin, in inches.
-     * <p>
-     * After a right turn the robot drives parallel to the alliance wall, clear of the HIVE.
-     * 14 in is a starting guess (a bit over half a tile); set it to wherever the robot should end
-     * up.
+     * Wall_Start: distance to drive after the spin, in inches, heading for the LOADING ZONE to
+     * PARK (5 AUTO points; the robot only has to be partly inside it). 14 in is a starting guess.
      */
     public static final double WALL_FINAL_DRIVE_INCHES = 14;
 }
