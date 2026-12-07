@@ -14,10 +14,10 @@ import com.qualcomm.robotcore.hardware.Servo;
  * TeleOp uses, including any operator adjustment made during this auto's INIT. The launcher runs
  * from START to the end of auto, like TeleOp, so it is already at speed when the launch step comes.
  *
- * The drive legs are encoder based (DriveTrain.runTo). The spin is still time based, because
- * DriveTrain has no encoder-based turn yet.
+ * Every move is encoder based: drives use DriveTrain.runTo, the spin uses DriveTrain.spinTo.
+ * Only the launch step is timed.
  *
- * NOT YET RUN ON THE ROBOT. The two drive distances are estimates; measure them on the field.
+ * NOT YET RUN ON THE ROBOT. The drive and spin distances are estimates; measure them on the field.
  */
 @Autonomous(name = "Wall_Start", group = "Aviva")
 public class Wall_Start extends LinearOpMode {
@@ -61,7 +61,7 @@ public class Wall_Start extends LinearOpMode {
         // Spin right to face the element.
         telemetry.addLine("Spinning right");
         telemetry.update();
-        driveTrain.spinFor(RobotConstants.TURN_POWER, RobotConstants.AUTO_TURN_SECONDS);
+        driveTrain.spinTo(RobotConstants.AUTO_TURN_SPEED_IPS, RobotConstants.WALL_SPIN_WHEEL_INCHES);
 
         // Drive forward.
         telemetry.addLine("Driving forward");

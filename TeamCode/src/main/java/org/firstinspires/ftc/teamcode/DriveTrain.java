@@ -180,11 +180,16 @@ public class DriveTrain {
         SetMechTechSpeed(launchVelocity, 0);
     }
 
-    public void runTo(double velocity_inps, double target_distance_in) {
-        // Inches of travel per encoder count.
-        double enc_wheel_ratio = (1.0 / RobotConstants.DRIVE_ENCODER_COUNTS_PER_REV)
+    /** Inches a drive wheel travels per encoder count. */
+    private static double inchesPerCount() {
+        return (1.0 / RobotConstants.DRIVE_ENCODER_COUNTS_PER_REV)
                 * (1.0 / RobotConstants.DRIVE_GEAR_RATIO)
                 * RobotConstants.DRIVE_WHEEL_DIAMETER_IN * Math.PI;
+    }
+
+    public void runTo(double velocity_inps, double target_distance_in) {
+        // Inches of travel per encoder count.
+        double enc_wheel_ratio = inchesPerCount();
         double velocity_enc = velocity_inps / enc_wheel_ratio;
 
         leftDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
@@ -201,6 +206,46 @@ public class DriveTrain {
             double dist_enc = leftDrive.getCurrentPosition() - starting_enc;
             actual_distance_in = dist_enc * enc_wheel_ratio;
             opMode.telemetry.addData("Maneuver", "%.2f in of %.2f in", actual_distance_in, target_distance_in);
+            opMode.telemetry.update();
+        }
+
+        leftDrive.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        rightDrive.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        stop();
+    }
+
+    /**
+     * Spins the robot on the spot, using the encoders, until each wheel has rolled the given
+     * distance (one forward, one backward). The encoder-based partner of spinFor().
+     * <p>
+     * The distance is measured along the floor by each wheel, not in degrees: turning to an angle
+     * would also need the distance between the wheels (track width), which we haven't measured.
+     * Ends early if the driver presses STOP or the match clock expires.
+     *
+     * @param velocity_inps      wheel speed in inches per second; positive spins right (clockwise)
+     * @param wheel_distance_in  how far each wheel rolls, in inches
+     */
+    public void spinTo(double velocity_inps, double wheel_distance_in) {
+        double enc_wheel_ratio = inchesPerCount();
+        double velocity_enc = velocity_inps / enc_wheel_ratio;
+
+        leftDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        rightDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+
+        // Same convention as spinFor(): left wheel forward, right wheel backward spins right.
+        leftDrive.setVelocity(velocity_enc);
+        rightDrive.setVelocity(-velocity_enc);
+
+        double startLeft = leftDrive.getCurrentPosition();
+        double startRight = rightDrive.getCurrentPosition();
+        double rolled_in = 0;
+
+        while (opMode.opModeIsActive() && rolled_in < wheel_distance_in) {
+            // Average of how far each wheel has rolled, ignoring direction.
+            double leftCounts = Math.abs(leftDrive.getCurrentPosition() - startLeft);
+            double rightCounts = Math.abs(rightDrive.getCurrentPosition() - startRight);
+            rolled_in = (leftCounts + rightCounts) / 2.0 * enc_wheel_ratio;
+            opMode.telemetry.addData("Maneuver", "spin %.2f in of %.2f in", rolled_in, wheel_distance_in);
             opMode.telemetry.update();
         }
 

@@ -142,8 +142,17 @@ public final class RobotConstants {
     /** Wall_Start: how long to run the launcher and intake to fire the pre-load, in seconds. */
     public static final double WALL_LAUNCH_SECONDS = 3;
 
-    /** Wall_Start: how long to spin right after launching, in seconds. */
-    public static final double AUTO_TURN_SECONDS = 0.576;
+    /** Wheel speed for encoder-based spins (DriveTrain.spinTo), in inches per second. */
+    public static final double AUTO_TURN_SPEED_IPS = 1.5;
+
+    /**
+     * Wall_Start: how far each wheel rolls during the spin right after launching, in inches.
+     * <p>
+     * ESTIMATE, NOT MEASURED. Converted from the old time-based spin (0.5 power for 0.576 s)
+     * using the same rough speed as the drive-leg estimates. Measure on the field: adjust until
+     * the robot ends up facing the right way.
+     */
+    public static final double WALL_SPIN_WHEEL_INCHES = 11;
 
     /**
      * Wall_Start: distance to drive after the spin, in inches.
