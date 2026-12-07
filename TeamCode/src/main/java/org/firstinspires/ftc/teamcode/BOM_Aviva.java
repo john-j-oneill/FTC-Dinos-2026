@@ -80,7 +80,7 @@ public class BOM_Aviva extends LinearOpMode {
         Feed = hardwareMap.get(Servo.class, RobotConstants.FEED_SERVO_NAME);
 
         FlowerPicker.setPosition(RobotConstants.FLOWER_PICKER_START);
-        Feed.setPosition(RobotConstants.FEED_STOP);
+        Feed.setPosition(RobotConstants.FEED_SERVO_STOP);
 
         boolean intakeOn = true;
         // Remember last loop's button state so one press flips the toggle once,
@@ -112,11 +112,11 @@ public class BOM_Aviva extends LinearOpMode {
             lastB = gamepad2.b;
 
             if (gamepad2.a) {
-                Feed.setPosition(RobotConstants.FEED_FORWARD);
+                Feed.setPosition(RobotConstants.FEED_SERVO_PUSH);
             } else if (gamepad2.x) {
-                Feed.setPosition(RobotConstants.FEED_BACKWARD);
+                Feed.setPosition(RobotConstants.FEED_SERVO_REVERSE);
             } else {
-                Feed.setPosition(RobotConstants.FEED_STOP);
+                Feed.setPosition(RobotConstants.FEED_SERVO_STOP);
             }
 
             AdjustableNumbers.update(gamepad2, false);

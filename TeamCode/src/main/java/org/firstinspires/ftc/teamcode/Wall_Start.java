@@ -32,7 +32,7 @@ public class Wall_Start extends LinearOpMode {
 
         // Feed servo pushes the pre-load into the launcher, like the operator's A button in TeleOp.
         Feed = hardwareMap.get(Servo.class, RobotConstants.FEED_SERVO_NAME);
-        Feed.setPosition(RobotConstants.FEED_STOP);
+        Feed.setPosition(RobotConstants.FEED_SERVO_STOP);
 
         // Show adjustable numbers and pre-match checks (battery, Dashboard) until START.
         InitInfo.waitForStart(this, 0);
@@ -53,10 +53,10 @@ public class Wall_Start extends LinearOpMode {
         // Launch the pre-load: run the feed servo and the intake while the launcher keeps spinning.
         telemetry.addLine("Launching");
         telemetry.update();
-        Feed.setPosition(RobotConstants.FEED_FORWARD);
+        Feed.setPosition(RobotConstants.FEED_SERVO_PUSH);
         driveTrain.launchFor(launchVelocity, RobotConstants.INTAKE_POWER,
                 RobotConstants.WALL_LAUNCH_SECONDS);
-        Feed.setPosition(RobotConstants.FEED_STOP);
+        Feed.setPosition(RobotConstants.FEED_SERVO_STOP);
 
         // Spin right to face the element.
         telemetry.addLine("Spinning right");

@@ -96,12 +96,12 @@ public final class RobotConstants {
     public static final double FLOWER_PICKER_START = 0.5;
 
     // The feed servo acts like a continuous-rotation servo: 1.0 and 0.0 run it either way, 0.5 stops.
-    /** Feed servo: run forward (operator A). */
-    public static final double FEED_FORWARD = 1.0;
-    /** Feed servo: run backward (operator X). */
-    public static final double FEED_BACKWARD = 0.0;
+    /** Feed servo: push the ball into the launcher (operator A). */
+    public static final double FEED_SERVO_PUSH = 1.0;
+    /** Feed servo: run in reverse (operator X). */
+    public static final double FEED_SERVO_REVERSE = 0.0;
     /** Feed servo: stopped. Also its position at INIT. */
-    public static final double FEED_STOP = 0.5;
+    public static final double FEED_SERVO_STOP = 0.5;
 
     /** Intake motor power when running. Reverse (operator left bumper) is the negative of this. */
     public static final double INTAKE_POWER = 1.0;
