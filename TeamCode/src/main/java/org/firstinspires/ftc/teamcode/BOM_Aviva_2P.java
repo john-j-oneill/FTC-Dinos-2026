@@ -17,12 +17,12 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Operator (gamepad2):
  *   A / X            feed servo forward / back (centered when neither is held)
  *   Right trigger    raise launch speed from 1100 up to 1300 ticks/sec (default 1180)
- *   Left bumper      reverse intake while held
- *   Y                toggle launcher on/off
- *   B                toggle intake on/off
+ *   B                toggle intake forward / off
+ *   Left bumper      reverse intake while held (works even when the intake is toggled off)
  *
- * Launcher and intake both start ON, so if the operator never touches the toggles the
- * robot behaves exactly like BOM_Aviva does.
+ * The launcher flywheel runs the whole match; holding speed costs very little battery.
+ * The intake starts forward, so if the operator never touches B the robot behaves
+ * exactly like BOM_Aviva does.
  */
 
 @TeleOp(name = "BOM_Aviva_2P", group = "Aviva")
@@ -44,11 +44,9 @@ public class BOM_Aviva_2P extends LinearOpMode {
         FlowerPicker.setPosition(0.5);
         Feed.setPosition(0.5);
 
-        boolean launcherOn = true;
         boolean intakeOn = true;
         // Remember last loop's button state so one press flips the toggle once,
         // instead of flipping it every loop while the button is held.
-        boolean lastY = false;
         boolean lastB = false;
 
         telemetry.addData("Status", "Initialized");
@@ -71,13 +69,9 @@ public class BOM_Aviva_2P extends LinearOpMode {
             driveTrain.driveArcade(drive, turn);
 
             // ---------------- Operator (gamepad2) ----------------
-            if (gamepad2.y && !lastY) {
-                launcherOn = !launcherOn;
-            }
             if (gamepad2.b && !lastB) {
                 intakeOn = !intakeOn;
             }
-            lastY = gamepad2.y;
             lastB = gamepad2.b;
 
             if (gamepad2.a) {
@@ -92,26 +86,23 @@ public class BOM_Aviva_2P extends LinearOpMode {
             if (gamepad2.right_trigger > 0.1) {
                 launch = (gamepad2.right_trigger * 200) + 1100; // ticks per second
             }
-            if (!launcherOn) {
-                launch = 0;
-            }
-
-            double intake = 1.0;
+            double intake;
             if (gamepad2.left_bumper) {
-                intake = -1; // reverse
-            }
-            if (!intakeOn) {
-                intake = 0;
+                intake = -1;  // reverse, e.g. to clear a jam
+            } else if (intakeOn) {
+                intake = 1.0; // forward
+            } else {
+                intake = 0;   // off
             }
 
             driveTrain.SetMechTechSpeed(launch, intake);
 
             telemetry.addData("Status", "Run Time: %s", runtime);
-            telemetry.addData("Launcher", launcherOn ? "ON" : "OFF  (gamepad2 Y)");
-            telemetry.addData("Intake", intakeOn ? "ON" : "OFF  (gamepad2 B)");
+            telemetry.addData("Intake", gamepad2.left_bumper ? "REVERSE" : (intakeOn ? "FORWARD" : "OFF  (gamepad2 B)"));
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", driveTrain.getLeftPower(), driveTrain.getRightPower());
             telemetry.addData("Mech", "launch (%.2f), intake  (%.2f)", launch, intake);
             telemetry.addData("Vel", "launch (%.2f) ticks per second", driveTrain.GetLaunchSpeed());
+            telemetry.addData("Amps", "launch (%.2f), intake (%.2f)", driveTrain.GetLaunchCurrent(), driveTrain.GetIntakeCurrent());
             telemetry.update();
         }
 

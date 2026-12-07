@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+
 /*
  * The team's shared tank-drive base.
  *
@@ -218,6 +220,14 @@ public class DriveTrain {
 
     public double GetLaunchSpeed(){
         return launch.getVelocity();
+    }
+
+    public double GetLaunchCurrent(){
+        return launch.getCurrent(CurrentUnit.AMPS);
+    }
+
+    public double GetIntakeCurrent(){
+        return intake.getCurrent(CurrentUnit.AMPS);
     }
 }
 
