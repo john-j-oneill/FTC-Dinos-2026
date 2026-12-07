@@ -33,6 +33,25 @@ public final class Dashboard {
         return new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
     }
 
+    /** True if FTC Dashboard is running and enabled, which is not legal at events. */
+    public static boolean isEnabled() {
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        return dashboard != null && dashboard.isEnabled();
+    }
+
+    /**
+     * Adds a line saying whether the Dashboard is enabled. Call it in every OpMode's init
+     * telemetry, so the drive team sees the state on the Driver Station before every match.
+     */
+    public static void addStatusLine(Telemetry telemetry) {
+        if (isEnabled()) {
+            telemetry.addLine("!!! DASHBOARD ENABLED - NOT LEGAL AT EVENTS !!!");
+            telemetry.addLine("Fix: INIT the Enable/Disable Dashboard TeleOp, press Start.");
+        } else {
+            telemetry.addLine("Dashboard: disabled (OK for events)");
+        }
+    }
+
     /** Streams a camera to the Dashboard (ignored by the library while it is disabled). */
     public static void streamCamera(CameraStreamSource source, double maxFps) {
         FtcDashboard.getInstance().startCameraStream(source, maxFps);

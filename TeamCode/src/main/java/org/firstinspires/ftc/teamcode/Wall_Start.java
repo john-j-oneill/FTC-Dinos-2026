@@ -27,6 +27,7 @@ public class Wall_Start extends LinearOpMode {
         driveTrain = new DriveTrain(this);
 
         telemetry.addData("Status", "Initialized");
+        Dashboard.addStatusLine(telemetry);
         telemetry.addData("Path", "Waiting for START");
         telemetry.update();
 

@@ -84,6 +84,7 @@ public class BOM_Aviva extends LinearOpMode {
         boolean lastB = false;
 
         telemetry.addData("Status", "Initialized");
+        Dashboard.addStatusLine(telemetry);
         telemetry.update();
 
         waitForStart();
